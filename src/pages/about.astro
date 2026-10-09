@@ -1,0 +1,451 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CVViewer from '../components/CVViewer.astro';
+
+const technicalSkills = {
+  languages: [
+    { name: 'Embedded C', level: 'Primary / Production' },
+    { name: 'C / C++20', level: 'Firmware & ROS 2' },
+    { name: 'Verilog HDL', level: 'Digital Logic / FPGA' },
+    { name: 'Python', level: 'Data, Robotics & LLMs' },
+    { name: 'Assembly (MSP430 / ARM)', level: 'Low-Level Debugging' },
+    { name: 'Java', level: 'Android Telemetry' },
+    { name: 'MATLAB / Simulink', level: 'Controls & DSP' },
+    { name: 'R & PowerBI (DAX)', level: 'Statistical Analytics' },
+  ],
+  toolsAndIDEs: [
+    { name: 'STM32CubeIDE / Keil µVision', category: 'ARM Toolchains' },
+    { name: 'TI Code Composer Studio', category: 'MSP430 / FRAM' },
+    { name: 'KiCAD & Proteus', category: 'Schematics & PCB EDA' },
+    { name: 'LTSpice', category: 'Analog Circuit Simulation' },
+    { name: 'Ansys SCADE', category: 'Safety-Critical Embedded' },
+    { name: 'ROS 2 Humble / Nav2', category: 'Robotics Frameworks' },
+    { name: 'PlatformIO & Arduino IDE', category: 'Rapid Prototyping' },
+    { name: 'Git & Linux (Ubuntu/Debian)', category: 'DevOps & Systems' },
+  ],
+  protocolsAndStandards: [
+    'CAN 2.0B / CAN-FD',
+    'UART / USART (DMA)',
+    'SPI & I2C',
+    'LoRa Sub-GHz RF',
+    'OPC UA (IEC 62541)',
+    'MTConnect Standard',
+    'Modbus RTU / TCP',
+    'Fast-DDS (RTPS)'
+  ]
+};
+
+const leadershipRoles = [
+  {
+    role: 'Vice Chairperson',
+    org: 'RoboVITics — The Official Robotics Club of VIT',
+    period: 'Jan 2024 – Feb 2025',
+    summary: 'Led a technical executive committee and mentored a cohort of 900+ juniors in embedded systems, microcontrollers, and actuator design. Organized RoboWars 2024, South India\'s premier combat robotics championship.'
+  },
+  {
+    role: 'Secretary',
+    org: 'VinnovateIT — Innovation and Incubation Lab',
+    period: 'Feb 2025 – Present',
+    summary: 'Directing the architecture and operational maintenance of 5+ production-ready web and mobile digital applications serving over 60,000 active students and faculty across the VIT university ecosystem.'
+  },
+  {
+    role: 'Core Committee Member (Electrical)',
+    org: 'Team Vyadh — Martian Rover Team (VIT)',
+    period: 'Apr 2024 – Dec 2024',
+    summary: 'Engineered high-current power distribution, differential rocker-bogie wheel traversal electronics, and multi-DOF robotic manipulator joints for international rover competitions (URC / IRC).'
+  }
+];
+---
+
+<BaseLayout
+  title="About Aniruddh Chowdhury | Academic Profile & Biography"
+  description="Academic background, engineering narrative, technical skills, and verified Curriculum Vitae of Aniruddh Chowdhury."
+>
+  <div class="about-page">
+    <!-- Header Hero -->
+    <header class="about-hero">
+      <div class="container">
+        <span class="section-tag">ENGINEERING PROFILE & CREDENTIALS</span>
+        <h1 class="page-title">Biography & Academic Background</h1>
+        <p class="page-subtitle">
+          Synthesizing hardware rigor, aerospace systems exposure, and autonomous robotics research.
+        </p>
+      </div>
+    </header>
+
+    <!-- Narrative Section -->
+    <section class="section narrative-section">
+      <div class="container">
+        <div class="narrative-grid">
+          <div class="narrative-main prose">
+            <h2>The Engineering Philosophy</h2>
+            <p>
+              My technical journey is rooted in a fundamental principle: <strong>true autonomous intelligence must be anchored in deterministic, hardware-level physical understanding</strong>. High-level path planners and perception algorithms are only as dependable as the microcontrollers executing motor commutations, the analog front-ends filtering sensor noise, and the electrical distribution buses withstanding transient surge currents.
+            </p>
+            <p>
+              Graduating with a Bachelor of Technology in Electronics and Communication Engineering from <strong>VIT Vellore (CGPA: 8.74/10)</strong>, I have cultivated hands-on expertise spanning bare-metal embedded firmware (MSP430, ARM Cortex-M, STM32), hardware security mechanisms, digital systems, and multi-DOF robotic manipulators.
+            </p>
+
+            <h2>Aerospace, Defence & Industrial Exposure</h2>
+            <p>
+              My professional training has placed me inside demanding defense and aerospace environments where failure carries direct physical consequences:
+            </p>
+            <ul>
+              <li>
+                <strong>Tata Advanced Systems Limited (TASL):</strong> As a Graduate Engineer Trainee in an executive team supporting the Aerostructures and Aeroengines division, I bridge physical shop floor manufacturing with digital engineering automation. My exposure encompasses precision aerospace fabrication (Hunarshala drilling, riveting, and composite assembly practicals), non-invasive operational telemetry acquisition from legacy machine tools (MTConnect, OPC UA, Modbus), and air-gapped engineering document parsing.
+              </li>
+              <li>
+                <strong>WESEE (Ministry of Defence):</strong> Contributed to missile guidance subsystems integrated with Fire Control Solutions and developed Pilot Multi-Function Display (MFD) interfaces for naval fighter aircraft.
+              </li>
+              <li>
+                <strong>NESAC / ISRO (Dept of Space):</strong> Developed embedded control architectures and anti-drone RF countermeasure systems spanning multi-band jamming frequencies (WiFi, BT, 2.4 GHz, 5.8 GHz).
+              </li>
+            </ul>
+
+            <h2>Graduate Research Trajectory (Target: Fall 2028)</h2>
+            <p>
+              I am directing my engineering and research trajectory toward <strong>competitive US master's and research-track admissions for Fall 2028</strong>. My primary research interests lie at the intersection of:
+            </p>
+            <ul>
+              <li><strong>Heterogeneous Real-Time Robotics Architectures:</strong> Decoupled ROS 2 cognitive planners and hard real-time Micro-ROS microcontrollers.</li>
+              <li><strong>Ultra-Low-Power Event-Triggered Sensing:</strong> Non-Nyquist sampling frontiers and hardware memory locking (reflected in my IEEE ICWITE 2026 paper and published patents).</li>
+              <li><strong>Intelligent Aerospace Cyber-Physical Systems:</strong> High-reliability avionics buses, deterministic communication topologies, and edge intelligence.</li>
+            </ul>
+          </div>
+
+          <!-- Academic Sidebar -->
+          <aside class="academic-sidebar">
+            <!-- Education Card -->
+            <div class="hud-card academic-card">
+              <span class="card-tag">// UNDERGRADUATE DEGREE</span>
+              <h3 class="acad-institution">Vellore Institute of Technology</h3>
+              <p class="acad-degree">B.Tech in Electronics & Communication Engineering</p>
+              <div class="acad-details">
+                <div class="detail-row">
+                  <span class="detail-label">Graduation Year:</span>
+                  <span class="detail-val">2026</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Cumulative CGPA:</span>
+                  <span class="detail-val highlight">8.74 / 10</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Campus:</span>
+                  <span class="detail-val">VIT Vellore, India</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- School Marks Card -->
+            <div class="hud-card academic-card">
+              <span class="card-tag">// SECONDARY EDUCATION RECORD</span>
+              <h3 class="acad-institution">New Horizon Scholars School</h3>
+              <p class="acad-degree">Senior Secondary & Secondary Certifications</p>
+              <div class="acad-details">
+                <div class="detail-row">
+                  <span class="detail-label">12th Grade (Class XII, 2021):</span>
+                  <span class="detail-val highlight">94.8%</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">10th Grade (Class X, 2019):</span>
+                  <span class="detail-val highlight">95.4%</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Focus:</span>
+                  <span class="detail-val">Physics, Chemistry, Mathematics</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Target Goal Card -->
+            <div class="hud-card academic-card target-card">
+              <span class="card-tag">// ACADEMIC ADMISSIONS TARGET</span>
+              <h3 class="acad-institution">Fall 2028 Graduate Admissions</h3>
+              <p class="acad-degree">United States Master's & Research Programs</p>
+              <p class="target-notes">
+                Seeking labs and advisers in Robotics, Autonomous Systems, Aerospace Avionics, and Embedded Cyber-Physical Architectures.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Matrix -->
+    <section class="section skills-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">CAPABILITY INVENTORY</span>
+          <h2 class="section-title">Technical Skill Matrix</h2>
+          <p class="section-desc">
+            Granular breakdown of languages, development toolchains, hardware design platforms, and industrial communication standards.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Programming Languages -->
+          <div class="hud-card skill-card">
+            <h3 class="skill-group-title">Languages & Hardware Description</h3>
+            <ul class="skill-list">
+              {technicalSkills.languages.map((item) => (
+                <li class="skill-list-item">
+                  <span class="skill-name">{item.name}</span>
+                  <span class="skill-desc">{item.level}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Toolchains & EDA -->
+          <div class="hud-card skill-card">
+            <h3 class="skill-group-title">Toolchains, EDA & Frameworks</h3>
+            <ul class="skill-list">
+              {technicalSkills.toolsAndIDEs.map((item) => (
+                <li class="skill-list-item">
+                  <span class="skill-name">{item.name}</span>
+                  <span class="skill-desc">{item.category}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Protocols & Bus Architecture -->
+          <div class="hud-card skill-card">
+            <h3 class="skill-group-title">Protocols & Physical Buses</h3>
+            <div class="protocols-grid">
+              {technicalSkills.protocolsAndStandards.map((proto) => (
+                <div class="proto-tag">
+                  <span class="proto-bullet">›</span>
+                  <span>{proto}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership & Community -->
+    <section class="section leadership-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">ORGANIZATIONAL LEADERSHIP</span>
+          <h2 class="section-title">Leadership & Campus Impact</h2>
+          <p class="section-desc">
+            Directing university-scale technical initiatives, combat robotics leagues, and production application teams.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          {leadershipRoles.map((role) => (
+            <div class="hud-card leadership-card">
+              <span class="lead-period">{role.period}</span>
+              <h3 class="lead-role">{role.role}</h3>
+              <span class="lead-org">{role.org}</span>
+              <p class="lead-summary">{role.summary}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Embedded CV Viewer Section -->
+    <CVViewer pdfUrl="/resume.pdf" />
+  </div>
+</BaseLayout>
+
+<style>
+  .about-hero {
+    padding: 3.5rem 0 2.5rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+  }
+
+  .narrative-grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 3.5rem;
+  }
+
+  .academic-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .academic-card {
+    background: var(--bg-surface);
+  }
+
+  .card-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent-cyan);
+    margin-bottom: 0.6rem;
+    display: block;
+    letter-spacing: 0.05em;
+  }
+
+  .acad-institution {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .acad-degree {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    line-height: 1.4;
+  }
+
+  .acad-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+  }
+
+  .detail-label {
+    color: var(--text-muted);
+  }
+
+  .detail-val {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+  }
+
+  .detail-val.highlight {
+    color: var(--accent-cyan);
+    font-weight: 700;
+  }
+
+  .target-card {
+    border-color: rgba(101, 213, 244, 0.4);
+    background: rgba(14, 22, 36, 0.9);
+  }
+
+  .target-notes {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* Skills Matrix */
+  .skill-group-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--accent-cyan);
+  }
+
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .skill-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    padding-bottom: 0.4rem;
+  }
+
+  .skill-name {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .skill-desc {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  .protocols-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .proto-tag {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    background: rgba(8, 13, 22, 0.6);
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .proto-bullet {
+    color: var(--accent-cyan);
+    font-weight: bold;
+  }
+
+  /* Leadership */
+  .leadership-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .lead-period {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-cyan);
+    margin-bottom: 0.4rem;
+  }
+
+  .lead-role {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .lead-org {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    margin-bottom: 0.85rem;
+  }
+
+  .lead-summary {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 900px) {
+    .narrative-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

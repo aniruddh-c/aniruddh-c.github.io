@@ -1,0 +1,242 @@
+---
+export interface Props {
+  pdfUrl?: string;
+}
+
+const { pdfUrl = '/resume.pdf' } = Astro.props;
+---
+
+<section id="cv" class="cv-section" aria-labelledby="cv-heading">
+  <div class="cv-container">
+    <div class="cv-header">
+      <div class="cv-title-group">
+        <span class="section-tag">OFFICIAL RECORD</span>
+        <h2 id="cv-heading" class="cv-title">Curriculum Vitae</h2>
+        <p class="cv-subtitle">
+          Comprehensive academic and professional credentials covering electronics engineering, aerospace systems, and research publications.
+        </p>
+      </div>
+
+      <div class="cv-controls">
+        <a
+          href={pdfUrl}
+          download="Aniruddh_Chowdhury_CV.pdf"
+          class="btn btn-primary"
+          id="cv-download-btn"
+          aria-label="Download CV as PDF file"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download CV (PDF)</span>
+        </a>
+
+        <a
+          href={pdfUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+          id="cv-open-tab-btn"
+          aria-label="Open CV PDF in new browser tab"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>Open in New Tab</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Technical Status Bar -->
+    <div class="cv-toolbar">
+      <div class="toolbar-left">
+        <span class="status-indicator"></span>
+        <span class="toolbar-label">DOCUMENT: Aniruddh_Electronics_CV.pdf</span>
+      </div>
+      <div class="toolbar-right">
+        <span class="toolbar-spec">FORMAT: PDF 1.7 // 192 KB</span>
+      </div>
+    </div>
+
+    <!-- Embedded Native PDF Viewer with Accessible Fallback -->
+    <div class="pdf-frame-wrapper">
+      <object
+        data={pdfUrl}
+        type="application/pdf"
+        class="pdf-embed"
+        title="Curriculum Vitae of Aniruddh Chowdhury"
+        aria-label="Embedded PDF document displaying Aniruddh Chowdhury's Curriculum Vitae"
+      >
+        <iframe
+          src={`${pdfUrl}#toolbar=1&view=FitH`}
+          class="pdf-iframe"
+          title="Curriculum Vitae Preview"
+        ></iframe>
+        <div class="pdf-fallback-card">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <h3>Inline PDF Viewer Fallback</h3>
+          <p>
+            If your browser does not render embedded PDF documents directly, you can access the document via the direct links below:
+          </p>
+          <div class="fallback-actions">
+            <a href={pdfUrl} download="Aniruddh_Chowdhury_CV.pdf" class="btn btn-primary">
+              Download CV (PDF)
+            </a>
+            <a href={pdfUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Open in New Tab
+            </a>
+          </div>
+        </div>
+      </object>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cv-section {
+    padding: 3.5rem 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .cv-container {
+    width: 100%;
+    max-width: var(--max-w-content);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .cv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 1.5rem;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .cv-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .cv-subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+  }
+
+  .cv-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .cv-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-bottom: none;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    padding: 0.6rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+  }
+
+  .status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-cyan);
+    box-shadow: 0 0 8px var(--accent-cyan);
+  }
+
+  .toolbar-spec {
+    color: var(--text-dim);
+  }
+
+  .pdf-frame-wrapper {
+    width: 100%;
+    height: 950px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    overflow: hidden;
+    background: #111827;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .pdf-embed {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: none;
+  }
+
+  .pdf-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  .pdf-fallback-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    background: var(--bg-surface);
+  }
+
+  .pdf-fallback-card h3 {
+    margin: 1.25rem 0 0.5rem 0;
+    font-size: 1.3rem;
+  }
+
+  .pdf-fallback-card p {
+    max-width: 450px;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .fallback-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  @media (max-width: 768px) {
+    .pdf-frame-wrapper {
+      height: 600px;
+    }
+
+    .cv-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

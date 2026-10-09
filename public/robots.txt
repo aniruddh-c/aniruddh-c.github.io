@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aniruddh-chowdhury.github.io/sitemap-index.xml

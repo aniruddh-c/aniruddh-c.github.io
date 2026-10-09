@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404: Telemetry Lost | Aniruddh Chowdhury"
+  description="The requested waypoint or engineering document could not be located in current telemetry."
+>
+  <div class="not-found-page">
+    <div class="container not-found-container">
+      <div class="hud-card error-card">
+        <div class="radar-circle">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="m4.93 4.93 4.24 4.24"></path>
+            <path d="m14.83 9.17 4.24-4.24"></path>
+            <path d="m14.83 14.83 4.24 4.24"></path>
+            <path d="m9.17 14.83-4.24 4.24"></path>
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+          </svg>
+        </div>
+
+        <div class="error-code">ERROR // 404_TELEMETRY_DESYNC</div>
+        <h1 class="error-heading">Waypoint Not Found</h1>
+        <p class="error-desc">
+          The requested engineering record, case study, or resource address does not exist within current flight parameters. It may have been relocated or reclassified under security protocols.
+        </p>
+
+        <div class="diag-box">
+          <div class="diag-line"><span class="diag-lbl">STATUS:</span> <span class="diag-val">ROUTING_FAULT_VECTOR</span></div>
+          <div class="diag-line"><span class="diag-lbl">BUS:</span> <span class="diag-val">ETHERNET / FAST-DDS TIMEOUT</span></div>
+          <div class="diag-line"><span class="diag-lbl">RECOVERY:</span> <span class="diag-val">RE-INITIALIZE BASE WAYPOINT</span></div>
+        </div>
+
+        <div class="error-actions">
+          <a href="/" class="btn btn-primary">
+            <span>Return to Mission Control (Home)</span>
+          </a>
+          <a href="/projects/" class="btn btn-secondary">
+            <span>Browse Project Archive</span>
+          </a>
+          <a href="/about/#cv" class="btn btn-outline">
+            <span>Inspect Verified CV</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found-page {
+    padding: 6rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+  }
+
+  .not-found-container {
+    display: flex;
+    justify-content: center;
+  }
+
+  .error-card {
+    max-width: 620px;
+    text-align: center;
+    padding: 3.5rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg-surface);
+  }
+
+  .radar-circle {
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .error-code {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent-amber);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  .error-heading {
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .error-desc {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .diag-box {
+    width: 100%;
+    background: rgba(8, 13, 22, 0.8);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    margin-bottom: 2rem;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .diag-line {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .diag-lbl {
+    color: var(--text-dim);
+  }
+
+  .diag-val {
+    color: var(--accent-cyan);
+  }
+
+  .error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+</style>

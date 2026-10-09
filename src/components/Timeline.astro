@@ -1,0 +1,233 @@
+---
+export interface TimelineEntry {
+  title: string;
+  organization: string;
+  location?: string;
+  period: string;
+  type: 'Corporate / Industrial' | 'Defence & Government' | 'Space Research' | 'Enterprise Analytics' | 'University Leadership';
+  status?: string;
+  description: string;
+  highlights: string[];
+  skills: string[];
+  confidentialityNotice?: string;
+}
+
+export interface Props {
+  entries: TimelineEntry[];
+}
+
+const { entries } = Astro.props;
+
+const getTypeBadge = (type: string) => {
+  if (type.includes('Defence')) return 'amber';
+  if (type.includes('Space')) return 'cyan';
+  if (type.includes('Corporate') || type.includes('Industrial')) return 'emerald';
+  if (type.includes('Leadership')) return 'indigo';
+  return 'cyan';
+};
+---
+
+<div class="timeline-container">
+  {entries.map((item) => (
+    <div class="timeline-card-wrapper">
+      <div class="timeline-marker">
+        <div class="marker-dot"></div>
+        <div class="marker-line"></div>
+      </div>
+
+      <div class="hud-card timeline-content">
+        <div class="timeline-header">
+          <div class="title-meta">
+            <span class={`tech-badge ${getTypeBadge(item.type)}`}>{item.type}</span>
+            {item.status && <span class="tech-badge cyan">{item.status}</span>}
+          </div>
+          <span class="timeline-period">{item.period}</span>
+        </div>
+
+        <h3 class="role-title">{item.title}</h3>
+        <div class="org-row">
+          <span class="org-name">{item.organization}</span>
+          {item.location && <span class="org-loc">({item.location})</span>}
+        </div>
+
+        <p class="role-desc">{item.description}</p>
+
+        {item.confidentialityNotice && (
+          <div class="timeline-notice">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span>{item.confidentialityNotice}</span>
+          </div>
+        )}
+
+        <ul class="highlights-list">
+          {item.highlights.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+
+        <div class="skills-row">
+          {item.skills.map((skill) => (
+            <span class="tech-badge">{skill}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .timeline-container {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .timeline-card-wrapper {
+    display: flex;
+    position: relative;
+    padding-bottom: 2.5rem;
+  }
+
+  .timeline-card-wrapper:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline-marker {
+    position: absolute;
+    left: -1.5rem;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 24px;
+  }
+
+  .marker-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    border: 2px solid var(--accent-cyan);
+    box-shadow: 0 0 10px var(--accent-cyan);
+    margin-top: 1.5rem;
+    z-index: 2;
+  }
+
+  .marker-line {
+    width: 2px;
+    flex-grow: 1;
+    background: linear-gradient(to bottom, var(--border-strong), rgba(101, 213, 244, 0.05));
+    margin-top: 0.25rem;
+  }
+
+  .timeline-card-wrapper:last-child .marker-line {
+    display: none;
+  }
+
+  .timeline-content {
+    flex-grow: 1;
+    margin-left: 1rem;
+    background: var(--bg-surface);
+  }
+
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .title-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .timeline-period {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent-cyan);
+  }
+
+  .role-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .org-row {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .org-name {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .role-desc {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .timeline-notice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(245, 158, 11, 0.06);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: var(--radius-sm);
+    padding: 0.4rem 0.75rem;
+    font-size: 0.78rem;
+    color: #FCD34D;
+    margin-bottom: 1rem;
+  }
+
+  .timeline-notice svg {
+    flex-shrink: 0;
+  }
+
+  .highlights-list {
+    margin-bottom: 1.25rem;
+    padding-left: 1.2rem;
+  }
+
+  .highlights-list li {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 0.4rem;
+  }
+
+  .skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  @media (max-width: 600px) {
+    .timeline-container {
+      padding-left: 1rem;
+    }
+    .timeline-marker {
+      left: -1rem;
+    }
+    .timeline-content {
+      margin-left: 0.5rem;
+    }
+  }
+</style>

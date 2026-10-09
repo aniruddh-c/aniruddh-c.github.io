@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const getStatusBadgeClass = (statusStr: string) => {
+  const s = statusStr.toLowerCase();
+  if (s.includes('complete') || s.includes('published') || s.includes('validated')) return 'emerald';
+  if (s.includes('progress') || s.includes('active') || s.includes('exploration')) return 'amber';
+  return 'cyan';
+};
+---
+
+<BaseLayout
+  title={`${project.data.title} | Case Study`}
+  description={project.data.summary}
+>
+  <article class="project-detail-page">
+    <header class="detail-hero">
+      <div class="container container-reading">
+        <a href="/projects/" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to Projects</span>
+        </a>
+
+        <div class="meta-tags-row">
+          <span class="tech-badge cyan">// {project.data.category.toUpperCase()}</span>
+          <span class={`tech-badge ${getStatusBadgeClass(project.data.status)}`}>{project.data.status}</span>
+          <span class="project-date">{project.data.date}</span>
+        </div>
+
+        <h1 class="project-detail-title">{project.data.title}</h1>
+        <p class="project-detail-subtitle">{project.data.subtitle}</p>
+
+        {project.data.metrics && project.data.metrics.length > 0 && (
+          <div class="metrics-bar">
+            {project.data.metrics.map((m) => (
+              <div class="metric-cell">
+                <span class="metric-label">{m.label}</span>
+                <span class="metric-value">{m.value}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <!-- Hardware & Software Specifications -->
+        <div class="specs-grid">
+          {project.data.hardware && project.data.hardware.length > 0 && (
+            <div class="spec-card">
+              <span class="spec-title">// HARDWARE SPECIFICATION</span>
+              <ul class="spec-list">
+                {project.data.hardware.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {project.data.software && project.data.software.length > 0 && (
+            <div class="spec-card">
+              <span class="spec-title">// SOFTWARE & TOOLCHAINS</span>
+              <ul class="spec-list">
+                {project.data.software.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        {project.data.confidentialityNotice && (
+          <div class="confidentiality-notice">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <div>
+              <strong>Disclosure Safeguard:</strong> {project.data.confidentialityNotice}
+            </div>
+          </div>
+        )}
+      </div>
+    </header>
+
+    <div class="detail-body">
+      <div class="container container-reading">
+        <div class="prose content-prose">
+          <Content />
+        </div>
+
+        <div class="detail-footer">
+          <div class="tags-section">
+            <span class="tags-title">Project Indexing Tags:</span>
+            <div class="tags-row">
+              {project.data.tags.map((tag) => (
+                <span class="tech-badge">{tag}</span>
+              ))}
+            </div>
+          </div>
+
+          <div class="footer-cta-row">
+            <a href="/projects/" class="btn btn-secondary">
+              ← Return to All Projects
+            </a>
+            <a href="/about/#cv" class="btn btn-outline">
+              Review Official CV
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .detail-hero {
+    padding: 3.5rem 0 2.5rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(14, 22, 36, 0.4);
+  }
+
+  .container-reading {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .back-link:hover {
+    color: var(--accent-cyan);
+  }
+
+  .meta-tags-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .project-date {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  .project-detail-title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .project-detail-subtitle {
+    font-size: 1.15rem;
+    color: var(--accent-cyan);
+    font-family: var(--font-mono);
+    margin-bottom: 2rem;
+  }
+
+  .metrics-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .metric-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .metric-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .metric-value {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--accent-cyan);
+  }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .spec-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+  }
+
+  .spec-title {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-cyan);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .spec-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .spec-list li {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .spec-list li::before {
+    content: '›';
+    color: var(--accent-cyan);
+    font-weight: bold;
+  }
+
+  .detail-body {
+    padding: 3.5rem 0;
+  }
+
+  .content-prose {
+    margin-bottom: 3.5rem;
+  }
+
+  .detail-footer {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .tags-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .tags-title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+
+  .tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .footer-cta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 700px) {
+    .specs-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

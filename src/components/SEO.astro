@@ -1,0 +1,51 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonicalUrl?: string;
+  type?: string;
+}
+
+const {
+  title = 'Aniruddh Chowdhury | Electronics, Aerospace & Autonomous Systems',
+  description = 'Personal engineering and research portfolio of Aniruddh Chowdhury, Graduate Engineer Trainee at TASL & ECE Graduate from VIT Vellore. Specializing in embedded systems, robotics, avionics, and intelligent engineering.',
+  image = '/images/og-card.png',
+  canonicalUrl = Astro.url.href,
+  type = 'website'
+} = Astro.props;
+
+const siteTitle = title.includes('Aniruddh') ? title : `${title} | Aniruddh Chowdhury`;
+---
+
+<!-- Global Metadata -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="generator" content={Astro.generator} />
+<link rel="canonical" href={canonicalUrl} />
+
+<!-- Primary Meta Tags -->
+<title>{siteTitle}</title>
+<meta name="title" content={siteTitle} />
+<meta name="description" content={description} />
+<meta name="author" content="Aniruddh Chowdhury" />
+<meta name="keywords" content="Aniruddh Chowdhury, Embedded Systems, Robotics, Aerospace Electronics, Avionics, TASL, VIT Vellore, ROS 2, MSP430, STM32, Intelligent Manufacturing, Hardware Engineering" />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:title" content={siteTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={new URL(image, Astro.site || 'https://aniruddh-chowdhury.github.io')} />
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:url" content={canonicalUrl} />
+<meta property="twitter:title" content={siteTitle} />
+<meta property="twitter:description" content={description} />
+<meta property="twitter:image" content={new URL(image, Astro.site || 'https://aniruddh-chowdhury.github.io')} />
+
+<!-- Technical Meta -->
+<meta name="theme-color" content="#080D16" />
+<meta name="color-scheme" content="dark" />

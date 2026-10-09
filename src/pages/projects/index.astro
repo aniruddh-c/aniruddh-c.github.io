@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+const sortedProjects = allProjects.sort((a, b) => a.data.order - b.data.order);
+
+const categories = [
+  'All',
+  'Robotics',
+  'Autonomous Systems',
+  'Embedded Systems',
+  'Intelligent Manufacturing',
+  'IoT & Wireless Networks',
+  'AI in Engineering'
+];
+---
+
+<BaseLayout
+  title="Projects Portfolio | Aniruddh Chowdhury"
+  description="Technical case studies spanning robotics manipulators, ROS 2 autonomous systems, ultra-low-power microarchitectures, and aerospace manufacturing telemetry."
+>
+  <div class="projects-page">
+    <header class="page-hero">
+      <div class="container">
+        <span class="section-tag">ENGINEERING PORTFOLIO</span>
+        <h1 class="page-title">Hardware & Systems Case Studies</h1>
+        <p class="page-subtitle">
+          In-depth technical analyses detailing motivations, constraints, system schematics, firmware architectures, and measured empirical results.
+        </p>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-bar" role="tablist" aria-label="Project Categories">
+          {categories.map((cat, idx) => (
+            <button
+              class={`filter-btn ${idx === 0 ? 'active' : ''}`}
+              data-category={cat}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <div class="projects-grid" id="projects-container">
+          {sortedProjects.map((p) => (
+            <div class="project-item" data-category={p.data.category}>
+              <ProjectCard
+                slug={p.id}
+                title={p.data.title}
+                subtitle={p.data.subtitle}
+                category={p.data.category}
+                status={p.data.status}
+                summary={p.data.summary}
+                tags={p.data.tags}
+                metrics={p.data.metrics}
+                date={p.data.date}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: 3.5rem 0 2.5rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 760px;
+    margin-bottom: 2rem;
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding-top: 0.5rem;
+  }
+
+  .filter-btn {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.4rem 0.85rem;
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .filter-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+    background: var(--bg-surface-hover);
+  }
+
+  .filter-btn.active {
+    background: var(--accent-cyan-subtle);
+    color: var(--accent-cyan);
+    border-color: var(--border-strong);
+    font-weight: 600;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 990px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectItems = document.querySelectorAll('.project-item');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+
+      const selectedCategory = btn.getAttribute('data-category');
+
+      projectItems.forEach((item) => {
+        const itemCategory = item.getAttribute('data-category');
+        if (selectedCategory === 'All' || itemCategory?.includes(selectedCategory!)) {
+          (item as HTMLElement).style.display = 'block';
+        } else {
+          (item as HTMLElement).style.display = 'none';
+        }
+      });
+    });
+  });
+</script>

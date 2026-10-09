@@ -1,0 +1,272 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PublicationCard from '../../components/PublicationCard.astro';
+import { getCollection } from 'astro:content';
+
+const allResearch = await getCollection('research');
+const sortedResearch = allResearch.sort((a, b) => a.data.order - b.data.order);
+
+const publishedItems = sortedResearch.filter((r) =>
+  r.data.status.includes('Published') || r.data.status.includes('Accepted')
+);
+
+const inProgressAndPending = sortedResearch.filter((r) =>
+  r.data.status.includes('Pending') || r.data.status.includes('Progress')
+);
+---
+
+<BaseLayout
+  title="Research & Patents | Aniruddh Chowdhury"
+  description="Peer-reviewed publications, patent disclosures, and active research in ultra-low-power sensing, cryptographic hardware memory locking, and ROS 2 autonomous systems."
+>
+  <div class="research-page">
+    <header class="page-hero">
+      <div class="container">
+        <span class="section-tag">ACADEMIC & INTELLECTUAL PROPERTY PORTFOLIO</span>
+        <h1 class="page-title">Research Publications & Patents</h1>
+        <p class="page-subtitle">
+          Investigating physical energy-fidelity frontiers in embedded sensors, hardware-rooted non-repudiation, and real-time middleware architectures for autonomous robotics.
+        </p>
+
+        <!-- Status Legend -->
+        <div class="status-legend">
+          <div class="legend-item">
+            <span class="legend-dot emerald"></span>
+            <span>Published / Formally Registered</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot cyan"></span>
+            <span>Accepted (Oral Presentation)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot amber"></span>
+            <span>Under Examination / Active In-Progress Research</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Priority Active Research Focus Banner -->
+    <section class="active-research-banner-section">
+      <div class="container">
+        <div class="hud-card priority-banner">
+          <div class="banner-badge">
+            <span class="pulse-indicator"></span>
+            <span class="badge-text">ACTIVE RESEARCH PRIORITY // TARGET: DEC 2026 – JAN 2027</span>
+          </div>
+          <h2 class="banner-title">
+            <a href="/research/ros2-autonomous-navigation/">
+              Heterogeneous Compute & Real-Time DDS QoS Architecture for ROS 2 Autonomous Navigation
+            </a>
+          </h2>
+          <p class="banner-abstract">
+            Addressing microsecond-level timing jitter in multi-rate mobile robotics by decoupling high-bandwidth 3D LiDAR SLAM from hard real-time kinematic loops via Micro-ROS on ARM Cortex-M7 and optimized DDS Quality of Service profiles.
+          </p>
+          <div class="banner-footer">
+            <span class="banner-timeline">Current Status: Milestone 3/5 (Sensor Fusion & In-Situ Timing Characterization)</span>
+            <a href="/research/ros2-autonomous-navigation/" class="btn btn-outline">
+              Read Research Architecture Brief →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Published Papers & Patents -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// PUBLISHED & ACCEPTED WORK</span>
+          <h2 class="section-title">Peer-Reviewed Papers & Published Patents</h2>
+          <p class="section-desc">
+            Formally accepted conference proceedings and verified published patent registrations.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          {publishedItems.map((r) => (
+            <PublicationCard
+              slug={r.id}
+              title={r.data.title}
+              type={r.data.type}
+              status={r.data.status}
+              venue={r.data.venue}
+              date={r.data.date}
+              authors={r.data.authors}
+              abstract={r.data.abstract}
+              keywords={r.data.keywords}
+              doi={r.data.doi}
+              patentNumber={r.data.patentNumber}
+              targetCompletion={r.data.targetCompletion}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Pending Patents & In-Progress Research -->
+    <section class="section alt-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// ACTIVE INITIATIVES & PENDING PATENTS</span>
+          <h2 class="section-title">In-Progress Research & Filed Inventions</h2>
+          <p class="section-desc">
+            Patent filings under examination and ongoing investigations directed toward competitive Fall 2028 graduate school applications.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          {inProgressAndPending.map((r) => (
+            <PublicationCard
+              slug={r.id}
+              title={r.data.title}
+              type={r.data.type}
+              status={r.data.status}
+              venue={r.data.venue}
+              date={r.data.date}
+              authors={r.data.authors}
+              abstract={r.data.abstract}
+              keywords={r.data.keywords}
+              doi={r.data.doi}
+              patentNumber={r.data.patentNumber}
+              targetCompletion={r.data.targetCompletion}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: 3.5rem 0 2.5rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 820px;
+    margin-bottom: 2rem;
+  }
+
+  .status-legend {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    font-family: var(--font-mono);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-secondary);
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .legend-dot.emerald {
+    background: var(--accent-emerald);
+    box-shadow: 0 0 6px var(--accent-emerald);
+  }
+
+  .legend-dot.cyan {
+    background: var(--accent-cyan);
+    box-shadow: 0 0 6px var(--accent-cyan);
+  }
+
+  .legend-dot.amber {
+    background: var(--accent-amber);
+    box-shadow: 0 0 6px var(--accent-amber);
+  }
+
+  /* Priority Banner */
+  .active-research-banner-section {
+    padding: 2.5rem 0 0 0;
+  }
+
+  .priority-banner {
+    border-color: rgba(245, 158, 11, 0.4);
+    background: linear-gradient(135deg, rgba(21, 31, 46, 0.9) 0%, rgba(14, 22, 36, 0.95) 100%);
+    padding: 2rem 2.25rem;
+  }
+
+  .banner-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .pulse-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-amber);
+    box-shadow: 0 0 10px var(--accent-amber);
+  }
+
+  .badge-text {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-amber);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .banner-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .banner-title a {
+    color: var(--text-primary);
+  }
+
+  .banner-title a:hover {
+    color: var(--accent-cyan);
+  }
+
+  .banner-abstract {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    max-width: 900px;
+  }
+
+  .banner-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(245, 158, 11, 0.2);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .banner-timeline {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent-amber);
+  }
+
+  .alt-section {
+    background: rgba(14, 22, 36, 0.3);
+  }
+</style>

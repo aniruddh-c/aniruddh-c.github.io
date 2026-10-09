@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const research = await getCollection('research');
+  return research.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const getStatusBadge = (statusStr: string) => {
+  const s = statusStr.toLowerCase();
+  if (s.includes('published')) return 'emerald';
+  if (s.includes('accepted')) return 'cyan';
+  if (s.includes('pending') || s.includes('progress')) return 'amber';
+  return 'indigo';
+};
+---
+
+<BaseLayout
+  title={`${entry.data.title} | Research Brief`}
+  description={entry.data.abstract}
+>
+  <article class="research-detail-page">
+    <header class="detail-hero">
+      <div class="container container-reading">
+        <a href="/research/" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to Research & Patents</span>
+        </a>
+
+        <div class="meta-row">
+          <span class="tech-badge cyan">// {entry.data.type.toUpperCase()}</span>
+          <span class={`tech-badge ${getStatusBadge(entry.data.status)}`}>{entry.data.status}</span>
+          <span class="pub-date">{entry.data.date}</span>
+        </div>
+
+        <h1 class="research-title">{entry.data.title}</h1>
+
+        <div class="venue-authors-box">
+          <div class="venue-line">
+            <span class="venue-label">VENUE / ISSUING BODY:</span>
+            <span class="venue-name">{entry.data.venue}</span>
+          </div>
+          <div class="authors-line">
+            <span class="authors-label">AUTHORS / INVENTORS:</span>
+            <span class="authors-list">
+              {entry.data.authors.map((a, i) => (
+                <span>
+                  <strong class={a.includes('Aniruddh') ? 'primary-author' : ''}>{a}</strong>
+                  {i < entry.data.authors.length - 1 ? ', ' : ''}
+                </span>
+              ))}
+            </span>
+          </div>
+        </div>
+
+        {entry.data.patentNumber && (
+          <div class="identifier-banner">
+            <span class="ident-tag">PATENT REGISTRATION ID:</span>
+            <code class="ident-code">{entry.data.patentNumber}</code>
+          </div>
+        )}
+
+        {entry.data.targetCompletion && (
+          <div class="identifier-banner target-banner">
+            <span class="ident-tag">TARGET SUBMISSION WINDOW:</span>
+            <code class="ident-code">{entry.data.targetCompletion}</code>
+          </div>
+        )}
+
+        <div class="abstract-box">
+          <span class="abstract-label">// OFFICIAL ABSTRACT</span>
+          <p class="abstract-text">{entry.data.abstract}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="detail-body">
+      <div class="container container-reading">
+        <div class="prose">
+          <Content />
+        </div>
+
+        <div class="detail-footer">
+          <div class="keywords-box">
+            <span class="kw-label">Keywords & Classifications:</span>
+            <div class="kw-tags">
+              {entry.data.keywords.map((kw) => (
+                <span class="tech-badge">{kw}</span>
+              ))}
+            </div>
+          </div>
+
+          <div class="nav-actions-row">
+            <a href="/research/" class="btn btn-secondary">
+              ← Return to Research Portfolio
+            </a>
+            <a href="/about/#cv" class="btn btn-outline">
+              Review Official CV
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .detail-hero {
+    padding: 3.5rem 0 2.5rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(14, 22, 36, 0.4);
+  }
+
+  .container-reading {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+  }
+
+  .back-link:hover {
+    color: var(--accent-cyan);
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .pub-date {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  .research-title {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .venue-authors-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+  }
+
+  .venue-line, .authors-line {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .venue-label, .authors-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .venue-name {
+    color: var(--accent-cyan);
+    font-weight: 600;
+  }
+
+  .primary-author {
+    color: var(--accent-cyan);
+    font-weight: 700;
+  }
+
+  .identifier-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  .target-banner {
+    background: rgba(245, 158, 11, 0.08);
+    border-color: rgba(245, 158, 11, 0.25);
+  }
+
+  .ident-tag {
+    color: var(--text-dim);
+  }
+
+  .ident-code {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .abstract-box {
+    border-left: 3px solid var(--accent-cyan);
+    padding: 1rem 1.25rem;
+    background: var(--accent-cyan-subtle);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .abstract-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent-cyan);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .abstract-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .detail-body {
+    padding: 3.5rem 0;
+  }
+
+  .detail-footer {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 2rem;
+    margin-top: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .keywords-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .kw-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+
+  .kw-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .nav-actions-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+</style>
