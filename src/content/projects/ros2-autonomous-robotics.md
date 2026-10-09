@@ -35,7 +35,7 @@ metrics:
     value: "Deterministic Real-Time"
   - label: "Status"
     value: "Milestone 3 / 5"
-repo: "https://github.com/aniruddh-chowdhury"
+repo: "https://github.com/aniruddh-c"
 ---
 
 > **Development Status Notice:** This research project is actively underway with a targeted validation and completion window of December 2026 to mid-January 2027. Preliminary architectural benchmarks and node prototypes are operational; complete hardware-in-the-loop validation is currently ongoing.

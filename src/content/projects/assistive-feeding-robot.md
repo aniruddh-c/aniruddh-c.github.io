@@ -34,7 +34,7 @@ metrics:
     value: "6 DOF"
   - label: "End-Effector Precision"
     value: "±2.0 mm"
-repo: "https://github.com/aniruddh-chowdhury"
+repo: "https://github.com/aniruddh-c"
 ---
 
 ## 1. Motivation and Problem Statement

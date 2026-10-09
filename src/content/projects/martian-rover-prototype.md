@@ -34,7 +34,7 @@ metrics:
     value: "0.25°"
   - label: "Max Incline"
     value: "35° Grade"
-repo: "https://github.com/aniruddh-chowdhury"
+repo: "https://github.com/aniruddh-c"
 ---
 
 ## 1. Motivation and Problem Statement

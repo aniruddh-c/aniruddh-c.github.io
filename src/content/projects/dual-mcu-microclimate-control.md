@@ -34,7 +34,7 @@ metrics:
     value: "460,800 Baud"
   - label: "DMA Transfer"
     value: "Zero CPU Overhead"
-repo: "https://github.com/aniruddh-chowdhury"
+repo: "https://github.com/aniruddh-c"
 ---
 
 ## 1. Motivation and Problem Statement
