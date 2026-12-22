@@ -3,156 +3,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Timeline, { type TimelineEntry } from '../components/Timeline.astro';
 
 const professionalEntries: TimelineEntry[] = [
-  {
-    title: 'Graduate Engineer Trainee',
-    organization: 'Tata Advanced Systems Limited (TASL)',
-    location: 'Hyderabad, India',
-    period: 'Jul 2026 – Present',
-    type: 'Corporate / Industrial',
-    status: 'Current Role',
-    description: 'Working within an executive engineering team associated with the Aerostructures and Aeroengines division, operating across aerospace electronics prototyping, factory digitalization, and engineering automation.',
-    confidentialityNotice: 'Confidentiality Notice: All project descriptions reflect high-level systems engineering methodologies. Proprietary CAD drawings, client defense specifications, internal source codes, and operational tooling parameters are strictly protected under non-disclosure obligations.',
-    highlights: [
-      'Prototyping & Business Development: Assisting in the technical architecture of electronic sub-assemblies and embedded prototypes supporting emerging business development proposals.',
-      'Aerospace Manufacturing Exposure: Completed intensive Hunarshala manufacturing practicals, gaining direct hands-on experience in precision aerospace drilling, countersinking, riveting, and aerostructure assembly tolerances.',
-      'Industrial Machine Connectivity (Exploration): Spearheading feasibility studies on extracting operational telemetry from legacy shop floor equipment utilizing non-invasive sensing and open industrial protocols (MTConnect, OPC UA, Modbus TCP/RTU).',
-      'Maintainable Industrial Data Architecture: Architecting decoupled, secure operational technology (OT) data pipelines with strict physical and network separation from corporate IT infrastructure.',
-      'Technical Data Package Automation (Pilot Initiative): Exploring air-gapped, on-premise local Large Language Model (LLM) pipelines to accelerate parsing and requirements extraction from dense aerospace Technical Data Packages (TDPs).'
-    ],
-    skills: [
-      'Aerostructures Assembly',
-      'MTConnect',
-      'OPC UA',
-      'Modbus',
-      'Embedded Prototyping',
-      'OT/IT Security',
-      'Local LLM Workflows'
-    ]
-  },
-  {
-    title: 'Hardware Development Intern',
-    organization: 'Weapons and Electronics Systems Engineering Establishment (WESEE), Ministry of Defence',
-    location: 'New Delhi, India',
-    period: 'May 2026 – Jun 2026',
-    type: 'Defence & Government',
-    description: 'Developed avionics display interfaces and hardware-in-the-loop interfaces at the premier R&D establishment of the Indian Navy and Ministry of Defence.',
-    confidentialityNotice: 'Defence Disclosure Safeguard: Specific platform designations, radar frequencies, missile interface telemetry, and classified naval protocols are strictly protected and redacted.',
-    highlights: [
-      'Missile Guidance Integration: Assisted in interface evaluation for missile guidance subsystems integrated with centralized naval Fire Control Solutions (FCS).',
-      'Avionics Pilot MFD Development: Contributed to the design and testing of Pilot Multi-Function Display (MFD) symbology interfaces and bus communications tailored for naval fighter aircraft cockpits.',
-      'Deterministic Timing Verification: Validated bus latency and protocol conformance to ensure deterministic situational awareness rendering during high-G flight envelopes.'
-    ],
-    skills: [
-      'Avionics Interfaces',
-      'Pilot MFD Display Logic',
-      'Missile Guidance Subsystems',
-      'Defence Hardware Protocols',
-      'MIL-STD Verification'
-    ]
-  },
-  {
-    title: 'Research Intern',
-    organization: 'North Eastern Space Applications Centre (NESAC) — ISRO, Dept of Space',
-    location: 'Meghalaya, India',
-    period: 'Nov 2025 – Feb 2026',
-    type: 'Space Research',
-    description: 'Engaged in aerospace and counter-drone defense R&D under the Department of Space, Government of India.',
-    confidentialityNotice: 'Government Research Disclosure: Specific RF power outputs, antenna topologies, and operational deployment coordinates are strictly protected.',
-    highlights: [
-      'Counter-UAV Hardware Systems: Assisted in the development and bench testing of embedded hardware and control architectures for anti-drone countermeasure platforms.',
-      'Multi-Band RF Signal Jammers: Integrated and tuned RF jamming transmitters targeting WiFi, Bluetooth, 2.4 GHz, and 5.8 GHz remote-control telemetry and video downlinks.',
-      'Field EMI/EMC Characterization: Evaluated directional antenna patterns and RF power isolation to prevent interference with friendly terrestrial base communications.'
-    ],
-    skills: [
-      'RF Signal Jammers (2.4/5.8 GHz)',
-      'Counter-Drone Systems',
-      'Embedded Hardware',
-      'UAV Flight Electronics',
-      'ISRO R&D Workflows'
-    ]
-  },
-  {
-    title: 'Data Analytics Intern',
-    organization: 'Ernst & Young (EY)',
-    location: 'Mumbai, India',
-    period: 'May 2025 – Jul 2025',
-    type: 'Enterprise Analytics',
-    description: 'Engineered high-throughput business intelligence dashboards and statistical pipelines for enterprise financial analysis.',
-    highlights: [
-      'Power BI Data Engineering: Engineered interactive analytical dashboards using advanced DAX calculations and Power Query M data-cleansing transformations.',
-      'Large-Scale Data Pipelines: Processed, validated, and visualized over 150,000 financial transactional entries and 100,000 automated ETL pipeline records.',
-      'Anomaly Detection: Designed automated threshold alerts highlighting variance outliers across complex multi-currency financial balance sheets.'
-    ],
-    skills: [
-      'Power BI',
-      'DAX (Data Analysis Expressions)',
-      'Power Query',
-      'Data Modeling',
-      'ETL Pipelines'
-    ]
-  }
+  { title: 'Graduate Engineer Trainee', organization: 'Tata Advanced Systems Limited (TASL)', period: 'Jul 2026 – Present', type: 'Corporate / Industrial', status: 'Current Role', description: 'Working in an executive team on electronic systems for prototypes and business development goals.', highlights: [], skills: [] },
+  { title: 'Hardware Development Intern', organization: 'WESEE, Ministry of Defence', period: 'May 2026 – Jun 2026', type: 'Defence & Government', description: 'Worked at the Weapons and Electronics Systems Engineering Establishment on missile guidance subsystems integrated with Fire Control Solutions, along with Pilot MFD display interface development for naval fighter aircraft platforms.', highlights: [], skills: [] },
+  { title: 'Research Intern', organization: 'NESAC – ISRO, Dept of Space', period: 'Nov 2025 – Feb 2026', type: 'Space Research', description: 'Assisted in the development and testing of embedded hardware and control systems for UAV and anti-drone applications, including signal jammers.', highlights: [], skills: [] },
+  { title: 'Data Analytics Intern', organization: 'Ernst & Young', period: 'May 2025 – Jul 2025', type: 'Enterprise Analytics', description: 'Developed interactive Power BI dashboards using DAX and Power Query to analyze and visualize over 150K financial entries and 100K data pipeline records.', highlights: [], skills: [] }
 ];
 
 const leadershipEntries: TimelineEntry[] = [
-  {
-    title: 'Vice Chairperson',
-    organization: 'RoboVITics — The Official Robotics Club of VIT',
-    location: 'VIT Vellore',
-    period: 'Jan 2024 – Feb 2025',
-    type: 'University Leadership',
-    description: 'Elected to executive leadership of VIT Vellore\'s premier technical robotics organization, overseeing engineering projects, financial budgets, and competitive hackathons.',
-    highlights: [
-      'Cohort Mentorship: Spearheaded structured technical workshops and hands-on bootcamps mentoring over 900+ juniors in embedded C, microcontroller architectures, sensor interfacing, and motor kinematics.',
-      'RoboWars 2024 Director: Led the executive organizing committee for RoboWars 2024—South India\'s largest combat robotics championship—overseeing safety containment arenas, weight class compliance, and inter-university tournament logistics.',
-      'Project Incubation: Guided 10+ student engineering teams developing competitive autonomous robots for national contests.'
-    ],
-    skills: [
-      'Executive Leadership',
-      'Technical Mentorship (900+ Students)',
-      'Combat Robotics Safety',
-      'Event Directorship',
-      'Budget Management'
-    ]
-  },
-  {
-    title: 'Secretary',
-    organization: 'VinnovateIT — Innovation and Incubation Lab',
-    location: 'VIT Vellore',
-    period: 'Feb 2025 – Present',
-    type: 'University Leadership',
-    description: 'Directing product roadmaps, deployment infrastructure, and team operations for VIT\'s student software and hardware incubation lab.',
-    highlights: [
-      'Campus-Scale Applications: Overseeing the engineering lifecycle and continuous delivery of 5+ production-grade web and mobile applications serving over 60,000 active users across the campus ecosystem.',
-      'DevOps & System Stability: Enforced automated CI/CD testing pipelines and containerized microservices to guarantee 99.9% uptime during peak university registration events.',
-      'Cross-Functional Direction: Coordinating between hardware embedded teams, frontend engineers, and university administration stakeholders.'
-    ],
-    skills: [
-      'Technical Direction',
-      'Large-Scale User Systems (60k+ Users)',
-      'Product Lifecycle Management',
-      'Team Governance'
-    ]
-  },
-  {
-    title: 'Core Committee Member (Electrical & Electronics)',
-    organization: 'Team Vyadh — Martian Rover Team',
-    location: 'VIT Vellore',
-    period: 'Apr 2024 – Dec 2024',
-    type: 'University Leadership',
-    description: 'Key electrical subsystem engineer for the university\'s competitive planetary exploration rover prototype.',
-    highlights: [
-      'Subsystem Engineering: Designed high-current power distribution boards, transient protection stages, and CAN bus wiring harnesses across the rocker-bogie chassis.',
-      'Robotic Arm Integration: Developed motor driver control loops and magnetic encoder feedback interfaces for the 6-DOF sample-collection robotic manipulator.',
-      'Field Testing: Validated rover traversal telemetry across rugged outdoor terrain in preparation for the University Rover Challenge (URC).'
-    ],
-    skills: [
-      'Planetary Rover Electronics',
-      'Power Distribution Boards',
-      'Robotic Arm Manipulators',
-      'CAN Bus Architecture',
-      'Field Operations'
-    ]
-  }
+  { title: 'Vice Chairperson', organization: 'RoboVITics – The Official Robotics Club of VIT', period: 'Jan 2024 – Feb 2025', type: 'University Leadership', description: 'Led and mentored a cohort of 900+ juniors via technical sessions, hackathons and competitive events. Organized RoboWars 2024, South India\'s largest combat robotics competition.', highlights: [], skills: [] },
+  { title: 'Secretary', organization: 'VinnovateIT – Innovation and Incubation Lab', period: 'Feb 2025 – Present', type: 'University Leadership', description: 'Led development and maintenance of 5+ production-ready web and mobile apps, serving 60K+ active users across the university ecosystem.', highlights: [], skills: [] },
+  { title: 'Core Committee Member', organization: 'Team Vyadh – Martian Rover Team', period: 'Apr 2024 – Dec 2024', type: 'University Leadership', description: 'Part of the Electrical Department that oversees power distribution, traversal and the robotic arm of the Martian rover prototype.', highlights: [], skills: [] }
 ];
 ---
 
@@ -166,7 +26,7 @@ const leadershipEntries: TimelineEntry[] = [
         <span class="section-tag">PROFESSIONAL RECORD & GOVERNANCE</span>
         <h1 class="page-title">Experience & Leadership Timeline</h1>
         <p class="page-subtitle">
-          Demonstrated engineering execution across defense establishments, space research laboratories, aerospace manufacturing plants, and university technical organizations.
+          Professional roles, internships and student leadership.
         </p>
       </div>
     </header>

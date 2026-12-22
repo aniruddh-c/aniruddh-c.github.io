@@ -3,36 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CVViewer from '../components/CVViewer.astro';
 
 const technicalSkills = {
-  languages: [
-    { name: 'Embedded C', level: 'Primary / Production' },
-    { name: 'C / C++20', level: 'Firmware & ROS 2' },
-    { name: 'Verilog HDL', level: 'Digital Logic / FPGA' },
-    { name: 'Python', level: 'Data, Robotics & LLMs' },
-    { name: 'Assembly (MSP430 / ARM)', level: 'Low-Level Debugging' },
-    { name: 'Java', level: 'Android Telemetry' },
-    { name: 'MATLAB / Simulink', level: 'Controls & DSP' },
-    { name: 'R & PowerBI (DAX)', level: 'Statistical Analytics' },
-  ],
-  toolsAndIDEs: [
-    { name: 'STM32CubeIDE / Keil µVision', category: 'ARM Toolchains' },
-    { name: 'TI Code Composer Studio', category: 'MSP430 / FRAM' },
-    { name: 'KiCAD & Proteus', category: 'Schematics & PCB EDA' },
-    { name: 'LTSpice', category: 'Analog Circuit Simulation' },
-    { name: 'Ansys SCADE', category: 'Safety-Critical Embedded' },
-    { name: 'ROS 2 Humble / Nav2', category: 'Robotics Frameworks' },
-    { name: 'PlatformIO & Arduino IDE', category: 'Rapid Prototyping' },
-    { name: 'Git & Linux (Ubuntu/Debian)', category: 'DevOps & Systems' },
-  ],
-  protocolsAndStandards: [
-    'CAN 2.0B / CAN-FD',
-    'UART / USART (DMA)',
-    'SPI & I2C',
-    'LoRa Sub-GHz RF',
-    'OPC UA (IEC 62541)',
-    'MTConnect Standard',
-    'Modbus RTU / TCP',
-    'Fast-DDS (RTPS)'
-  ]
+  languages: ['Embedded C', 'Verilog', 'Python', 'C', 'C++', 'Assembly', 'Java', 'MATLAB', 'Power BI', 'R'],
+  toolsAndIDEs: ['Ansys SCADE', 'Proteus', 'KiCAD', 'STM32CubeIDE', 'Keil µVision', 'Arduino IDE', 'PlatformIO', 'LTSpice']
 };
 
 const leadershipRoles = [
@@ -40,19 +12,19 @@ const leadershipRoles = [
     role: 'Vice Chairperson',
     org: 'RoboVITics — The Official Robotics Club of VIT',
     period: 'Jan 2024 – Feb 2025',
-    summary: 'Led a technical executive committee and mentored a cohort of 900+ juniors in embedded systems, microcontrollers, and actuator design. Organized RoboWars 2024, South India\'s premier combat robotics championship.'
+    summary: 'Led and mentored a cohort of 900+ juniors through technical sessions, hackathons and competitive events. Organized RoboWars 2024.'
   },
   {
     role: 'Secretary',
     org: 'VinnovateIT — Innovation and Incubation Lab',
     period: 'Feb 2025 – Present',
-    summary: 'Directing the architecture and operational maintenance of 5+ production-ready web and mobile digital applications serving over 60,000 active students and faculty across the VIT university ecosystem.'
+    summary: 'Led development and maintenance of 5+ production-ready web and mobile apps serving 60K+ active users across the university ecosystem.'
   },
   {
     role: 'Core Committee Member (Electrical)',
     org: 'Team Vyadh — Martian Rover Team (VIT)',
     period: 'Apr 2024 – Dec 2024',
-    summary: 'Engineered high-current power distribution, differential rocker-bogie wheel traversal electronics, and multi-DOF robotic manipulator joints for international rover competitions (URC / IRC).'
+    summary: 'Part of the Electrical Department overseeing power distribution, traversal and the robotic arm of the Martian rover prototype.'
   }
 ];
 ---
@@ -68,7 +40,7 @@ const leadershipRoles = [
         <span class="section-tag">ENGINEERING PROFILE & CREDENTIALS</span>
         <h1 class="page-title">Biography & Academic Background</h1>
         <p class="page-subtitle">
-          Synthesizing hardware rigor, aerospace systems exposure, and autonomous robotics research.
+          Embedded systems, robotics and electronics.
         </p>
       </div>
     </header>
@@ -78,38 +50,16 @@ const leadershipRoles = [
       <div class="container">
         <div class="narrative-grid">
           <div class="narrative-main prose">
-            <h2>The Engineering Philosophy</h2>
+            <h2>Background</h2>
             <p>
-              My technical journey is rooted in a fundamental principle: <strong>true autonomous intelligence must be anchored in deterministic, hardware-level physical understanding</strong>. High-level path planners and perception algorithms are only as dependable as the microcontrollers executing motor commutations, the analog front-ends filtering sensor noise, and the electrical distribution buses withstanding transient surge currents.
+              I hold a Bachelor of Technology in Electronics and Communication Engineering from <strong>VIT Vellore (CGPA: 8.74/10)</strong>. My work spans embedded systems, robotics, IoT and electronics for aerospace and defence.
             </p>
-            <p>
-              Graduating with a Bachelor of Technology in Electronics and Communication Engineering from <strong>VIT Vellore (CGPA: 8.74/10)</strong>, I have cultivated hands-on expertise spanning bare-metal embedded firmware (MSP430, ARM Cortex-M, STM32), hardware security mechanisms, digital systems, and multi-DOF robotic manipulators.
-            </p>
-
-            <h2>Aerospace, Defence & Industrial Exposure</h2>
-            <p>
-              My professional training has placed me inside demanding defense and aerospace environments where failure carries direct physical consequences:
-            </p>
+            <h2>Experience</h2>
             <ul>
-              <li>
-                <strong>Tata Advanced Systems Limited (TASL):</strong> As a Graduate Engineer Trainee in an executive team supporting the Aerostructures and Aeroengines division, I bridge physical shop floor manufacturing with digital engineering automation. My exposure encompasses precision aerospace fabrication (Hunarshala drilling, riveting, and composite assembly practicals), non-invasive operational telemetry acquisition from legacy machine tools (MTConnect, OPC UA, Modbus), and air-gapped engineering document parsing.
-              </li>
-              <li>
-                <strong>WESEE (Ministry of Defence):</strong> Contributed to missile guidance subsystems integrated with Fire Control Solutions and developed Pilot Multi-Function Display (MFD) interfaces for naval fighter aircraft.
-              </li>
-              <li>
-                <strong>NESAC / ISRO (Dept of Space):</strong> Developed embedded control architectures and anti-drone RF countermeasure systems spanning multi-band jamming frequencies (WiFi, BT, 2.4 GHz, 5.8 GHz).
-              </li>
-            </ul>
-
-            <h2>Graduate Research Trajectory (Target: Fall 2028)</h2>
-            <p>
-              I am directing my engineering and research trajectory toward <strong>competitive US master's and research-track admissions for Fall 2028</strong>. My primary research interests lie at the intersection of:
-            </p>
-            <ul>
-              <li><strong>Heterogeneous Real-Time Robotics Architectures:</strong> Decoupled ROS 2 cognitive planners and hard real-time Micro-ROS microcontrollers.</li>
-              <li><strong>Ultra-Low-Power Event-Triggered Sensing:</strong> Non-Nyquist sampling frontiers and hardware memory locking (reflected in my IEEE ICWITE 2026 paper and published patents).</li>
-              <li><strong>Intelligent Aerospace Cyber-Physical Systems:</strong> High-reliability avionics buses, deterministic communication topologies, and edge intelligence.</li>
+              <li><strong>Tata Advanced Systems Limited:</strong> Working in an executive team on electronic systems for prototypes and business development goals.</li>
+              <li><strong>WESEE, Ministry of Defence:</strong> Worked on missile guidance subsystems integrated with Fire Control Solutions, and on Pilot MFD display interface development for naval fighter aircraft platforms.</li>
+              <li><strong>NESAC, ISRO:</strong> Assisted in the development and testing of embedded hardware and control systems for UAV and anti-drone applications.</li>
+              <li><strong>Ernst &amp; Young:</strong> Developed interactive Power BI dashboards using DAX and Power Query.</li>
             </ul>
           </div>
 
@@ -150,21 +100,7 @@ const leadershipRoles = [
                   <span class="detail-label">10th Grade (Class X, 2019):</span>
                   <span class="detail-val highlight">95.4%</span>
                 </div>
-                <div class="detail-row">
-                  <span class="detail-label">Focus:</span>
-                  <span class="detail-val">Physics, Chemistry, Mathematics</span>
-                </div>
               </div>
-            </div>
-
-            <!-- Target Goal Card -->
-            <div class="hud-card academic-card target-card">
-              <span class="card-tag">// ACADEMIC ADMISSIONS TARGET</span>
-              <h3 class="acad-institution">Fall 2028 Graduate Admissions</h3>
-              <p class="acad-degree">United States Master's & Research Programs</p>
-              <p class="target-notes">
-                Seeking labs and advisers in Robotics, Autonomous Systems, Aerospace Avionics, and Embedded Cyber-Physical Architectures.
-              </p>
             </div>
           </aside>
         </div>
@@ -178,7 +114,7 @@ const leadershipRoles = [
           <span class="section-tag">CAPABILITY INVENTORY</span>
           <h2 class="section-title">Technical Skill Matrix</h2>
           <p class="section-desc">
-            Granular breakdown of languages, development toolchains, hardware design platforms, and industrial communication standards.
+            Languages and tools.
           </p>
         </div>
 
@@ -189,8 +125,7 @@ const leadershipRoles = [
             <ul class="skill-list">
               {technicalSkills.languages.map((item) => (
                 <li class="skill-list-item">
-                  <span class="skill-name">{item.name}</span>
-                  <span class="skill-desc">{item.level}</span>
+                  <span class="skill-name">{item}</span>
                 </li>
               ))}
             </ul>
@@ -202,24 +137,10 @@ const leadershipRoles = [
             <ul class="skill-list">
               {technicalSkills.toolsAndIDEs.map((item) => (
                 <li class="skill-list-item">
-                  <span class="skill-name">{item.name}</span>
-                  <span class="skill-desc">{item.category}</span>
+                  <span class="skill-name">{item}</span>
                 </li>
               ))}
             </ul>
-          </div>
-
-          <!-- Protocols & Bus Architecture -->
-          <div class="hud-card skill-card">
-            <h3 class="skill-group-title">Protocols & Physical Buses</h3>
-            <div class="protocols-grid">
-              {technicalSkills.protocolsAndStandards.map((proto) => (
-                <div class="proto-tag">
-                  <span class="proto-bullet">›</span>
-                  <span>{proto}</span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </div>

@@ -15,30 +15,10 @@ const featuredResearch = allResearch
   .sort((a, b) => a.data.order - b.data.order);
 
 const domains = [
-  {
-    code: 'DOM-01',
-    title: 'Embedded Systems & Microarchitectures',
-    desc: 'Bare-metal C/C++, ARM Cortex-M, MSP430 FRAM, FreeRTOS, hardware memory protection units (MPU), low-jitter DMA pipelines, and micro-power architectures.',
-    tags: ['STM32', 'MSP430', 'FreeRTOS', 'UART/SPI/I2C/CAN', 'C/C++20']
-  },
-  {
-    code: 'DOM-02',
-    title: 'Robotics & Autonomous Systems',
-    desc: 'Multi-DOF robotic manipulators, planetary rover power and traversal electronics, ROS 2 Nav2, Micro-ROS client integration, sensor fusion (EKF), and closed-loop control.',
-    tags: ['ROS 2', 'Nav2', 'Micro-ROS', 'Kinematics', 'MoveIt 2', 'Fast-DDS']
-  },
-  {
-    code: 'DOM-03',
-    title: 'Aerospace Electronics & Avionics',
-    desc: 'Multi-function cockpit displays (MFD), missile fire-control guidance integration, counter-UAV RF jammers, and aerostructures precision manufacturing exposure.',
-    tags: ['TASL Aero', 'WESEE (Naval)', 'ISRO/NESAC', 'RF Counter-UAV', 'Avionics Displays']
-  },
-  {
-    code: 'DOM-04',
-    title: 'Intelligent Manufacturing & Edge AI',
-    desc: 'OT machine telemetry (MTConnect, OPC UA, Modbus), non-invasive legacy sensor retrofitting, and air-gapped on-premise local LLM workflows for technical data packages.',
-    tags: ['MTConnect', 'OPC UA', 'Modbus', 'Edge ML (TFLM)', 'Air-Gapped LLMs']
-  }
+  { code: 'DOM-01', title: 'Embedded Systems', desc: 'Microcontroller-based sensing, logging and control systems.', tags: ['STM32', 'MSP430', 'ESP32', 'Embedded C'] },
+  { code: 'DOM-02', title: 'Robotics', desc: 'Rover power distribution, traversal and robotic arms, and assistive robotics.', tags: ['Raspberry Pi', '6-DOF Arm', 'OpenCV'] },
+  { code: 'DOM-03', title: 'Aerospace & Defence Electronics', desc: 'Prototype electronic systems, pilot MFD display interfaces and embedded hardware for UAV and anti-drone applications.', tags: ['TASL', 'WESEE', 'NESAC'] },
+  { code: 'DOM-04', title: 'IoT, Edge ML & Data', desc: 'Long-range wireless control, sensor networks and interactive data dashboards.', tags: ['LoRa', 'Mesh Network', 'Edge ML', 'Power BI'] }
 ];
 
 const trajectoryStages = [
@@ -46,7 +26,7 @@ const trajectoryStages = [
     period: 'Jul 2026 – Present',
     role: 'Graduate Engineer Trainee',
     org: 'Tata Advanced Systems Limited (TASL)',
-    focus: 'Aerostructures & Aeroengines: Prototype electronic systems, legacy machine connectivity, and engineering automation.'
+    focus: 'Electronic systems for prototypes and business development goals.'
   },
   {
     period: 'May 2026 – Jun 2026',
@@ -81,7 +61,6 @@ const trajectoryStages = [
         <span class="hud-item"><span class="hud-dot"></span> SYS: NOMINAL</span>
         <span class="hud-item">// 13.0827° N, 80.2707° E</span>
         <span class="hud-item">// TASL AEROSTRUCTURES & AEROENGINES</span>
-        <span class="hud-item hud-target">// TARGET: FALL 2028 GRADUATE RESEARCH</span>
       </div>
 
       <div class="hero-content">
@@ -93,7 +72,7 @@ const trajectoryStages = [
             Intelligent Autonomy.
           </h1>
           <p class="hero-summary">
-            Electronics and Communication Engineering graduate from <strong>VIT Vellore (CGPA: 8.74)</strong> and Graduate Engineer Trainee at <strong>Tata Advanced Systems Limited (TASL)</strong>. Operating at the convergence of embedded firmware, robotic manipulators, aerospace avionics, and intelligent manufacturing automation. Preparing for competitive US master's & research admissions for <strong>Fall 2028</strong>.
+            Electronics and Communication Engineering graduate from <strong>VIT Vellore (CGPA: 8.74)</strong> and Graduate Engineer Trainee at <strong>Tata Advanced Systems Limited (TASL)</strong>. Working on embedded systems, robotics and electronics for aerospace and defence.
           </p>
         </div>
 
@@ -138,8 +117,8 @@ const trajectoryStages = [
           </div>
           <div class="telemetry-cell">
             <span class="cell-label">ACTIVE FOCUS</span>
-            <span class="cell-value">ROS 2 Navigation</span>
-            <span class="cell-sub">Dec 2026 / Jan 2027 Milestone</span>
+            <span class="cell-value">Embedded Systems</span>
+            <span class="cell-sub">Robotics & Electronics</span>
           </div>
         </div>
       </div>
@@ -153,7 +132,7 @@ const trajectoryStages = [
         <span class="section-tag">ENGINEERING INTERSECTION</span>
         <h2 class="section-title">Core Competencies & Technical Domains</h2>
         <p class="section-desc">
-          Uniting low-level hardware determinism with high-level autonomous intelligence and aerospace manufacturing rigor.
+          The main areas of my work.
         </p>
       </div>
 
@@ -184,7 +163,7 @@ const trajectoryStages = [
           <span class="section-tag">ENGINEERING CASE STUDIES</span>
           <h2 class="section-title">Featured Projects</h2>
           <p class="section-desc">
-            Rigorous engineering builds across planetary rovers, secure microarchitectures, and industrial operational technology.
+            Selected embedded, wireless and robotics projects.
           </p>
         </div>
         <a href="/projects/" class="btn btn-secondary view-all-btn">
@@ -222,7 +201,7 @@ const trajectoryStages = [
           <span class="section-tag">ACADEMIC & INTELLECTUAL PROPERTY</span>
           <h2 class="section-title">Research Highlights & Patents</h2>
           <p class="section-desc">
-            Peer-reviewed investigations and registered patents advancing ultra-low-power sensing, cryptographic hardware security, and robotics.
+            A conference paper, published patent applications and a pending application.
           </p>
         </div>
         <a href="/research/" class="btn btn-secondary view-all-btn">
@@ -295,10 +274,10 @@ const trajectoryStages = [
     <div class="container">
       <div class="hud-card contact-banner">
         <div class="banner-content">
-          <span class="section-tag">GRADUATE ADMISSIONS & INDUSTRY COLLABORATION</span>
-          <h2 class="banner-title">Preparing for Fall 2028 Graduate Admissions</h2>
+          <span class="section-tag">CONTACT</span>
+          <h2 class="banner-title">Get in Touch</h2>
           <p class="banner-desc">
-            Actively seeking discussions with prospective research advisers, faculty laboratories, and aerospace/robotics engineering leaders in autonomous systems, real-time embedded architectures, and intelligent manufacturing.
+            Open to conversations about embedded systems, robotics and aerospace electronics.
           </p>
         </div>
         <div class="banner-actions">
